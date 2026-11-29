@@ -43,7 +43,7 @@ export const projects = [
     "slug": "softeer",
     "group": "수상",
     "name": "Softeer / NEXT MOVE",
-    "subtitle": "운행 자료로 기사 수익과 보유 재고를 고려한 교체 차량을 추천하는 대시보드",
+    "subtitle": "뉴욕 택시 운행 데이터(HVFHV)로 리스 업체의 객단가를 높일 교체 차량을 추천하는 대시보드",
     "category": "데이터 엔지니어링",
     "categories": [
       "data"
@@ -296,7 +296,7 @@ export const projects = [
     "slug": "dcba",
     "group": "개인 프로젝트",
     "name": "DCBA",
-    "subtitle": "CS 문제를 생성하고 검색해 복습하는 학습 서비스",
+    "subtitle": "실무 상황을 담은 문제로 CS 지식의 활용법을 익히는 학습 플랫폼",
     "category": "백엔드 / LLM 서비스 / PostgreSQL 최적화",
     "categories": [
       "backend",
@@ -728,7 +728,7 @@ export const projects = [
     "slug": "talky",
     "group": "수상",
     "name": "Talky",
-    "subtitle": "이전 대화를 기억하고 표현을 다듬어주는 영어 회화 연습 서비스",
+    "subtitle": "이전 대화를 기억하고 학습자에 맞춘 대화를 이어가는 영어 회화 학습 AI Agent",
     "category": "대화 Agent",
     "categories": [
       "llm",
@@ -1466,7 +1466,7 @@ export const projects = [
     "slug": "orecast",
     "group": "솔브레인 인턴",
     "name": "Orecast",
-    "subtitle": "구매 담당자가 원자재 가격의 흐름과 예측 근거를 비교하는 분석 서비스",
+    "subtitle": "원자재 가격 수집, 시차 분석과 ML 예측으로 구매 시기 판단을 돕는 대시보드",
     "category": "데이터 파이프라인 / 시계열 예측",
     "categories": [
       "data",
@@ -1760,7 +1760,7 @@ export const projects = [
     "slug": "semo",
     "group": "수상",
     "name": "Semo",
-    "subtitle": "흩어진 교내 공지와 학사, 취업 정보를 찾아 답하는 챗봇",
+    "subtitle": "흩어진 교내 공지와 학사, 취업 정보를 찾아 답하는 RAG 챗봇",
     "category": "데이터 수집 / RAG",
     "categories": [
       "data",

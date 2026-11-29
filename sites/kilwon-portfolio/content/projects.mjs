@@ -36,7 +36,7 @@ export const projects = [
     "featured": true,
     "organization": "소프티어 부트캠프",
     "period": "2026.07–08",
-    "role": "품질 검증 / 재처리와 적재 / Spark 최적화",
+    "role": "데이터 품질 검증 로직 구현 / Airflow 기반 데이터 파이프라인 설계 / Spark 최적화",
     "decision": "파일 저장과 품질 검증의 성공을 구분해 SUCCESS 마커가 있는 데이터만 후속 계산에 사용했습니다. 재처리 전에는 이전 성공 상태를 무효화하고, 검증 실패는 원인을 남겨 격리했습니다.",
     "source": "https://app.notion.com/p/40eab4402a3180c6ac08cefc7ea8ee0f",
     "sourceReviewed": "2026-11-17",
@@ -48,7 +48,7 @@ export const projects = [
     "categories": [
       "data"
     ],
-    "status": "4인 팀 / 우수 소프티어",
+    "status": "소프티어 DE 최종 팀프로젝트 / 우수상 수상",
     "summary": "택시 운행 자료로 차량 추천을 계산하는 팀 프로젝트에서 품질 검증과 재처리, 결과 적재를 맡았습니다. 검증을 통과한 데이터만 SUCCESS 마커로 공개하고, Spark에서는 단일 파일 출력이 읽기와 변환까지 직렬화하던 실행 경계를 수정했습니다. 같은 입력과 설정으로 재시도한 적재는 기존 결과 버전을 재사용하도록 했습니다.",
     "tags": [
       "Airflow",
@@ -235,7 +235,7 @@ export const projects = [
       "검증 전 자료가 차량 추천에 쓰이지 않도록 **Spark와 Great Expectations**로 전체 운행 기록의 결측값, 자료형과 값 범위를 검사했습니다. 통과한 자료에만 **SUCCESS 마커**를 발행하고 재처리 전에는 이전 마커를 지웠습니다.",
       "**Spark**의 단일 파일 출력 설정이 읽기와 변환까지 직렬화하는 원인을 찾아, 쓰기 직전에 **셔플 경계**를 추가했습니다. 읽기와 변환은 병렬로 수행하고 최종 출력만 한 파일로 합치도록 바꿨습니다."
     ],
-    "projectContext": "교육 4인 팀 프로젝트 / 우수 소프티어",
+    "projectContext": "소프티어 DE 최종 팀프로젝트 / 우수상 수상",
     "stack": [
       "Python",
       "Spark",
@@ -248,7 +248,7 @@ export const projects = [
     "featured": true,
     "organization": "개인 프로젝트",
     "period": "2026.01부터 개발 / 2026.11 검색과 데이터 전환 개선",
-    "role": "Spring Boot 백엔드 / 검색 최적화 / DB 전환과 복구",
+    "role": "Spring Boot 기반 웹 서버 구축 / Fast API 기반 LLM 서버 구축 / 최적화 등 전 과정",
     "decision": "화면에 필요한 건수와 DB가 실제로 읽는 행 수를 대조했습니다. 검색은 최신순 탐색과 본문 인덱스를 입력 조건에 따라 사용하고, 복습은 문항을 고른 뒤 상세를 읽으며, 알림은 마지막 완료 시각과 작업 ID부터 이어 읽도록 했습니다. DB 전환은 내용 해시와 다음 ID를 검증하고, 전환 후 받은 쓰기도 보존해 복구하도록 했습니다.",
     "source": "https://app.notion.com/p/3ceab4402a3180cda440f055bbdcefc8",
     "sourceReviewed": "2026-11-21",
@@ -559,7 +559,7 @@ export const projects = [
     "featured": true,
     "organization": "학술제 2위",
     "period": "2025.06 / 이후 개인 고도화",
-    "role": "팀장 / 대화 Agent / 기억 검색과 평가 / 백엔드",
+    "role": "팀장(기획, 일정 관리) / Agent 설계 및 구현 / Agent Memory(Neo4j, PostgreSQL) 설계 및 구현 / 백엔드",
     "decision": "음성 전사를 기다릴 때는 해당 요청의 상태만 읽고, 유휴 화면은 상세 조회 간격을 늘렸습니다. 작업 큐는 새 작업이 저장되면 워커를 깨우되 주기적인 재확인도 남겼습니다. 기억 검색은 3단계 관계 탐색을 유지하면서 같은 주제로 이어지는 경로를 먼저 묶고, 대화 이력은 필터와 정렬에 맞춘 인덱스로 읽도록 했습니다.",
     "source": "https://app.notion.com/p/40dab4402a3180ec9963de3f530e48a0",
     "sourceReviewed": "2026-11-17",
@@ -916,7 +916,7 @@ export const projects = [
       "**Neo4j 기반 GraphRAG**가 주제 이름이 다른 과거 대화를 놓쳤습니다. 질문 단어로 원문도 검색하고 중복을 제거한 뒤 질문 관련도순으로 전달해, 검색 재현율을 **4.4% → 70.8%, 기존의 약 16배**로 높였습니다(개발 평가 60문항).",
       "답변이 생성돼도 교정과 음성 처리를 기다리느라 화면이 비어 있었습니다. **LangGraph에서 답변을 먼저 저장하고 음성, 번역과 교정을 병렬 실행**해 후속 처리가 끝나기 전에도 답변을 읽을 수 있게 했습니다."
     ],
-    "projectContext": "2인 팀 프로젝트 / 학술제 2위 / 이후 개인 고도화",
+    "projectContext": "2인 학술제 팀프로젝트 / 수상 이후 지속적 고도화",
     "stack": [
       "Python",
       "FastAPI",
@@ -1151,13 +1151,14 @@ export const projects = [
       "PostgreSQL",
       "Redis",
       "pandas"
-    ]
+    ],
+    "hideRole": true
   },
   {
     "featured": true,
     "organization": "SWAI 해커톤 은상",
     "period": "2024.12 / 이후 개인 재개발",
-    "role": "해커톤 AI 담당 / 이후 수집, 검색과 RAG 개발",
+    "role": "해커톤 기간: RAG 챗봇 구현 / 데이터 수집, 정제 / ChromaDB 최적화 / 고도화: 웹 / 백엔드 / AI 전 과정 개인 담당",
     "decision": "새 청크의 임베딩과 저장이 모두 끝난 뒤 이전 청크를 삭제했습니다. 접수 중인 활동은 날짜로 판정하고, 출처 링크는 검증된 자료 번호와 원문 URL을 연결해 만들었습니다.",
     "source": "https://app.notion.com/p/40eab4402a31803c8ac1f0ecca871207",
     "sourceReviewed": "2026-11-17",
@@ -1352,7 +1353,7 @@ export const projects = [
       "AI가 만든 주소를 출처로 쓰면 존재하지 않는 페이지를 안내할 수 있었습니다. **답변과 자료 번호만 생성하게 하고 번호를 검증한 뒤 검색 원문의 URL을 연결**해, 모델이 만든 주소가 출처로 표시되는 경로를 차단했습니다.",
       "공지를 갱신하려고 기존 검색 자료부터 지우면 새 자료 저장 실패 시 답변 근거가 사라집니다. **변경된 청크만 임베딩하고 ChromaDB 저장을 모두 마친 뒤 이전 청크를 삭제**해, 갱신 중 실패해도 기존 자료는 남도록 했습니다."
     ],
-    "projectContext": "4인 팀 프로젝트 / SWAI 해커톤 은상 / 이후 개인 재개발",
+    "projectContext": "4인 팀 프로젝트 / 제 11회 SWAI 해커톤 은상 / 이후 개인 고도화 중",
     "stack": [
       "Python",
       "FastAPI",
@@ -1363,7 +1364,7 @@ export const projects = [
   },
   {
     "source": "https://github.com/kingrangE/research_agent",
-    "featured": true,
+    "featured": false,
     "sourceReviewed": "2026-11-17",
     "slug": "research-agent",
     "group": "개인 프로젝트",
@@ -1617,7 +1618,8 @@ export const projects = [
       "Airflow",
       "SQLite",
       "Ollama"
-    ]
+    ],
+    "showVisual": true
   },
   {
     "organization": "SWAI 해커톤 대상",

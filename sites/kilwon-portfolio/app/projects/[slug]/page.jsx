@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }) {
           </div>
           <p className="detail-subtitle">{project.subtitle}</p>
           <p className="project-context">{project.projectContext} / {project.period}</p>
-          <p className="project-role">담당: {project.role}</p>
+          {!project.hideRole && <p className="project-role">담당: {project.role}</p>}
           <ul className="project-highlights detail-highlights" aria-label="주요 성과와 설계">
             {project.highlights.map(highlight => <li key={highlight}><InlineEmphasis>{highlight}</InlineEmphasis></li>)}
           </ul>
@@ -50,7 +50,7 @@ export default async function ProjectPage({ params }) {
           </div>
           {project.repositoryNote && <p className="detail-context">{project.repositoryNote}</p>}
         </div>
-        {project.featured ? <div className="detail-visual project-open"><ProjectVisual slug={project.slug} interactive /></div> :
+        {project.featured || project.showVisual ? <div className="detail-visual project-open"><ProjectVisual slug={project.slug} interactive /></div> :
           <aside className="decision-panel"><p>핵심 설계</p><strong>{project.decision}</strong><ol>{project.flow.map(step => <li key={step}>{step}</li>)}</ol></aside>}
       </header>
       <ProjectCases key={project.slug} name={project.name} sections={project.sections}

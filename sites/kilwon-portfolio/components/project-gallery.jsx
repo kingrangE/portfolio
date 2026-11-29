@@ -53,7 +53,7 @@ export default function ProjectGallery({ featured = false }) {
                 </h3>
                 <p className="project-subtitle">{project.subtitle}</p>
                 <p className="project-context">{project.projectContext}</p>
-                <p className="project-role">담당: {project.role}</p>
+                {!project.hideRole && <p className="project-role">담당: {project.role}</p>}
                 <ul className="project-highlights" aria-label="주요 성과와 설계">
                   {project.highlights.map(highlight => <li key={highlight}><InlineEmphasis>{highlight}</InlineEmphasis></li>)}
                 </ul>

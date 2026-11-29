@@ -5,6 +5,7 @@ import { projects, projectEvidenceNotice } from '../../../content/projects.mjs';
 import ProjectVisual from '../../../components/project-visual';
 import ProjectCases from '../../../components/project-cases';
 import ProjectStack from '../../../components/project-stack.mjs';
+import ProjectResponsibilities from '../../../components/project-responsibilities.mjs';
 
 export const dynamicParams = false;
 
@@ -37,7 +38,7 @@ export default async function ProjectPage({ params }) {
           </div>
           <p className="detail-subtitle">{project.subtitle}</p>
           <p className="project-context">{project.projectContext} / {project.period}</p>
-          {!project.hideRole && <p className="project-role">담당: {project.role}</p>}
+          <ProjectResponsibilities project={project} />
           <ul className="project-highlights detail-highlights" aria-label="주요 성과와 설계">
             {project.highlights.map(highlight => <li key={highlight}><InlineEmphasis>{highlight}</InlineEmphasis></li>)}
           </ul>

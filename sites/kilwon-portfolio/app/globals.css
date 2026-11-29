@@ -776,6 +776,11 @@ html:has(.ai-work-dialog[open]) { overflow: hidden; }
 .detail-hero > div, .project-body { min-width: 0; }
 .detail-hero .project-context { margin-bottom: 7px; }
 .detail-hero .project-role { margin-bottom: 21px; }
+.project-responsibilities { display: grid; gap: 5px; margin: 0 0 16px; min-width: 0; }
+.project-responsibilities > p.project-team { margin: 0 0 2px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.project-responsibilities > p.project-role { margin: 0; overflow-wrap: anywhere; }
+.project-responsibilities .project-role strong { color: var(--ink); font-weight: 650; }
+.detail-hero .project-responsibilities { margin-bottom: 21px; }
 .detail-hero .project-stack { margin-top: 18px; }
 
 .tech-stack-items .technology-icon { display: block; width: 18px; height: 18px; flex-shrink: 0; object-fit: contain; }

@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { projects, engineeringFields, problemTypes, matchesSection, matchesProject, projectGroups } from '../content/projects.mjs';
 import ProjectVisual from './project-visual';
 import ProjectStack from './project-stack.mjs';
+import ProjectResponsibilities from './project-responsibilities.mjs';
 
 export default function ProjectGallery({ featured = false }) {
   const [field, setField] = useState('all');
@@ -53,7 +54,7 @@ export default function ProjectGallery({ featured = false }) {
                 </h3>
                 <p className="project-subtitle">{project.subtitle}</p>
                 <p className="project-context">{project.projectContext}</p>
-                {!project.hideRole && <p className="project-role">담당: {project.role}</p>}
+                <ProjectResponsibilities project={project} />
                 <ul className="project-highlights" aria-label="주요 성과와 설계">
                   {project.highlights.map(highlight => <li key={highlight}><InlineEmphasis>{highlight}</InlineEmphasis></li>)}
                 </ul>

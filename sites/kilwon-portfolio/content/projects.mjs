@@ -559,7 +559,7 @@ export const projects = [
     "featured": true,
     "organization": "학술제 2위",
     "period": "2025.06 / 이후 개인 고도화",
-    "role": "팀장(기획, 일정 관리) / Agent 설계 및 구현 / Agent Memory(Neo4j, PostgreSQL) 설계 및 구현 / 백엔드",
+    "role": "AI Agent 개발 / 팀장(기획, 일정 관리) / Memory 설계 및 구현 / 백엔드 / 이후 웹과 Agent 고도화 주도",
     "decision": "음성 전사를 기다릴 때는 해당 요청의 상태만 읽고, 유휴 화면은 상세 조회 간격을 늘렸습니다. 작업 큐는 새 작업이 저장되면 워커를 깨우되 주기적인 재확인도 남겼습니다. 기억 검색은 3단계 관계 탐색을 유지하면서 같은 주제로 이어지는 경로를 먼저 묶고, 대화 이력은 필터와 정렬에 맞춘 인덱스로 읽도록 했습니다.",
     "source": "https://app.notion.com/p/40dab4402a3180ec9963de3f530e48a0",
     "sourceReviewed": "2026-11-17",
@@ -923,6 +923,17 @@ export const projects = [
       "LangGraph",
       "Neo4j",
       "PostgreSQL"
+    ],
+    "teamComposition": "App 개발 1명 / AI Agent 개발 1명",
+    "roleHistory": [
+      {
+        "label": "학술제 담당",
+        "text": "AI Agent 개발 / 팀장(기획, 일정 관리) / Agent Memory(Neo4j, PostgreSQL) 설계 및 구현 / 백엔드 등 App 외 전 과정"
+      },
+      {
+        "label": "현재 고도화",
+        "text": "웹 개발 / Agent와 Memory 고도화 / 백엔드 전 과정 주도"
+      }
     ]
   },
   {
@@ -1158,7 +1169,7 @@ export const projects = [
     "featured": true,
     "organization": "SWAI 해커톤 은상",
     "period": "2024.12 / 이후 개인 재개발",
-    "role": "해커톤 기간: RAG 챗봇 구현 / 데이터 수집, 정제 / ChromaDB 최적화 / 고도화: 웹 / 백엔드 / AI 전 과정 개인 담당",
+    "role": "해커톤 AI 담당 / 이후 웹, 백엔드, AI 전 과정 개인 개발",
     "decision": "새 청크의 임베딩과 저장이 모두 끝난 뒤 이전 청크를 삭제했습니다. 접수 중인 활동은 날짜로 판정하고, 출처 링크는 검증된 자료 번호와 원문 URL을 연결해 만들었습니다.",
     "source": "https://app.notion.com/p/40eab4402a31803c8ac1f0ecca871207",
     "sourceReviewed": "2026-11-17",
@@ -1360,6 +1371,17 @@ export const projects = [
       "ChromaDB",
       "PostgreSQL",
       "Airflow"
+    ],
+    "teamComposition": "웹 2명 / 백엔드 1명 / AI 1명",
+    "roleHistory": [
+      {
+        "label": "해커톤 AI 담당",
+        "text": "RAG 챗봇 구현 / 데이터 수집, 정제 / ChromaDB 최적화"
+      },
+      {
+        "label": "현재 고도화",
+        "text": "웹 / 백엔드 / AI 전 과정 개인 개발"
+      }
     ]
   },
   {

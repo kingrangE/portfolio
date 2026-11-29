@@ -594,9 +594,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .project-flow>span>span { background: #fff; border-radius: 4px; padding: 5px 10px; font-size: 12px; }
 .project-flow b { color: var(--muted); font-weight: 400; }
 .case-section { scroll-margin-top: 38px; margin-bottom: 47px; }
-.case-section h2 { font-size: 25px; line-height: 1.55; letter-spacing: -.8px; font-weight: 700; margin: 0 0 21px; }
+.case-section .case-title { font-size: 25px; line-height: 1.55; letter-spacing: -.8px; font-weight: 700; margin: 0 0 21px; }
 .heading-anchor { display: inline-block; color: #62728a; margin-left: 10px; font-size: 18px; opacity: 0; }
-.case-section h2:hover .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
+.case-section .case-title:hover .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
 .case-section p, .case-section li { color: var(--muted); font-size: 16px; line-height: 2; word-break: keep-all; overflow-wrap: anywhere; }
 .case-section p { margin: 0 0 18px; }
 .case-section ul { padding-left: 21px; margin: 20px 0; }
@@ -636,7 +636,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .case-section { scroll-margin-top: 90px; }
   .project-article { max-width: none; margin-top: 30px; }
   .project-flow { margin-bottom: 33px; }
-  .case-section h2 { font-size: 24px; }
+  .case-section .case-title { font-size: 24px; }
   .heading-anchor { opacity: 1; font-size: 15px; }
 }
 @media (max-width: 520px) {
@@ -649,7 +649,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .project-flow { padding: 14px; gap: 7px; }
   .project-flow>span { gap: 7px; }
   .project-flow>span>span { font-size: 11px; padding: 5px 8px; }
-  .case-section h2 { font-size: 22px; }
+  .case-section .case-title { font-size: 22px; }
   .case-section p, .case-section li { font-size: 15px; line-height: 1.95; }
   .case-section pre { font-size: 11px; padding: 17px; }
   .case-callout { font-size: 12px; padding: 14px 16px; }
@@ -721,23 +721,23 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
  .engineering-case { border-top: 1px solid var(--line); padding-top: 32px; margin-bottom: 64px; }
 .engineering-case[hidden] { display: none; }
 .case-alias { display: block; scroll-margin-top: 90px; }
-.engineering-case h2 { margin-bottom: 12px; }
+.engineering-case .case-title { margin-bottom: 12px; }
 .engineering-case .case-version { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
 .engineering-case .case-lead { color: var(--ink); font-size: 17px; font-weight: 650; line-height: 1.8; margin-bottom: 12px; }
 .case-tags { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 24px; }
-.case-narrative h3 { font-size: 17px; font-weight: 700; letter-spacing: -.3px; margin: 30px 0 12px; }
+.case-narrative h4 { font-size: 17px; font-weight: 700; letter-spacing: -.3px; margin: 30px 0 12px; }
 .case-narrative p, .case-narrative li { font-size: 15px; line-height: 1.95; }
 .case-narrative ul { margin: 0; padding-left: 20px; }
 .case-narrative li { padding-left: 5px; margin-bottom: 14px; }
 .case-narrative pre { margin: 24px 0; padding: 20px; border: 1px solid var(--line); background: transparent; line-height: 1.9; }
 .case-outcome { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
-.case-outcome h3 { margin: 0 0 10px; color: var(--blue); font-size: 14px; }
+.case-outcome h4 { margin: 0 0 10px; color: var(--blue); font-size: 14px; }
 .case-outcome p { color: var(--ink); font-weight: 550; margin: 0; }
 .case-outcome .case-note { font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 10px; line-height: 1.8; }
 @media (max-width: 600px) {
   .case-explorer h2 { font-size: 21px; }
   .case-filters .filter { font-size: 12px; padding: 8px 11px; }
-  .engineering-case h2 { font-size: 22px; }
+  .engineering-case .case-title { font-size: 22px; }
   .case-narrative p, .case-narrative li { font-size: 14px; }
   .case-narrative pre { padding: 16px; font-size: 12px; }
 }
@@ -796,3 +796,13 @@ body { padding-right: 148px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Separate architecture decisions from troubleshooting without duplicating cases. */
+.case-group[hidden] { display: none; }
+.case-group { scroll-margin-top: 38px; }
+.case-group + .case-group { border-top: 1px solid var(--line); padding-top: 36px; margin-top: 48px; }
+.case-group-title { margin: 0 0 32px; font-size: clamp(26px, 3vw, 32px); line-height: 1.4; letter-spacing: -.8px; }
+.toc-group + .toc-group { margin-top: 22px; }
+.toc-group-title { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+
+.case-group + .case-group { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line); }

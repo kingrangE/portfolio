@@ -107,7 +107,8 @@ export const projects = [
         ],
         "problemTypes": [
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "quality",
@@ -136,7 +137,8 @@ export const projects = [
         ],
         "problemTypes": [
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "recovery",
@@ -164,7 +166,8 @@ export const projects = [
         ],
         "problemTypes": [
           "recovery"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "idempotency",
@@ -198,7 +201,8 @@ export const projects = [
         "problemTypes": [
           "quality",
           "recovery"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "monthly-reprocessing",
@@ -226,7 +230,8 @@ export const projects = [
         "problemTypes": [
           "recovery",
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "spark-execution",
@@ -260,7 +265,8 @@ export const projects = [
         ],
         "aliases": [
           "performance"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       }
     ],
     "evidence": [
@@ -365,7 +371,8 @@ export const projects = [
         "aliases": [
           "session-security",
           "generation-health"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "cursor-reads",
@@ -404,7 +411,8 @@ export const projects = [
           "design"
         ],
         "note": "문항 5만 건, 저장 5천 건, 차단 500건의 합성 데이터에 읽기 95%, 쓰기 5%를 적용한 개발 실험입니다. 각 회차에 데이터 분포를 복구하고 3초 워밍업과 8초 측정을 3회 반복했으며, 지연은 반복 중앙값입니다. 계정 문자열 비교 설정을 바꾸기 전의 검색 실험으로, 운영 트래픽과 모델 생성 시간은 포함하지 않습니다. 초당 25건에서는 목록 p99가 MariaDB 19.91ms, PostgreSQL 36.29ms였고 일부 쓰기도 PostgreSQL이 더 느려, 읽기 비중이 높은 서비스의 검색 피크를 기준으로 선택했습니다. 후속 로컬 진단은 별도 SQL 실험입니다. 실행 계획을 고정해 재사용하도록 강제한 결과를 기본 JDBC 설정의 성능으로 해석하지 않았으며, 한두 글자 부분 검색은 여전히 넓은 범위를 읽을 수 있습니다.",
-        "implementation": "문항 ID 인덱스를 커서 방향으로 탐색\n  → 필터를 적용한 최신 후보 최대 128건에서 본문 비교\n  ├─ 페이지 9건과 다음 페이지 확인용 1건 확보: 반환\n  └─ 부족: 커서와 필터를 유지한 전체 검색\n      → 입력 조건에 따라 GIN 또는 ID순 탐색"
+        "implementation": "문항 ID 인덱스를 커서 방향으로 탐색\n  → 필터를 적용한 최신 후보 최대 128건에서 본문 비교\n  ├─ 페이지 9건과 다음 페이지 확인용 1건 확보: 반환\n  └─ 부족: 커서와 필터를 유지한 전체 검색\n      → 입력 조건에 따라 GIN 또는 ID순 탐색",
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "review-query",
@@ -438,7 +446,8 @@ export const projects = [
         "problemTypes": [
           "performance",
           "design"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "subject-index",
@@ -471,7 +480,8 @@ export const projects = [
         "problemTypes": [
           "performance",
           "design"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "notification-cursor",
@@ -506,7 +516,8 @@ export const projects = [
           "performance",
           "quality",
           "design"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "schema-order",
@@ -549,7 +560,8 @@ export const projects = [
         "aliases": [
           "concurrent-preferences",
           "delivery-artifact"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "generation-recovery",
@@ -582,7 +594,8 @@ export const projects = [
         "problemTypes": [
           "recovery",
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "dedup-index",
@@ -615,7 +628,8 @@ export const projects = [
         "problemTypes": [
           "quality",
           "recovery"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "retry-policy",
@@ -646,7 +660,8 @@ export const projects = [
           "recovery",
           "design"
         ],
-        "note": "중복 검사를 활성화했을 때의 동작입니다. 실제 모델의 중복률이나 호출 비용이 얼마나 줄었는지는 측정하지 않았습니다."
+        "note": "중복 검사를 활성화했을 때의 동작입니다. 실제 모델의 중복률이나 호출 비용이 얼마나 줄었는지는 측정하지 않았습니다.",
+        "caseGroup": "design"
       },
       {
         "id": "review-feedback",
@@ -680,7 +695,8 @@ export const projects = [
         "problemTypes": [
           "quality",
           "recovery"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       }
     ],
     "evidence": [
@@ -791,7 +807,8 @@ export const projects = [
           "트랜잭션",
           "동시성 제어"
         ],
-        "note": "후속 조회 최적화는 로컬 구현 단계입니다. GET 횟수는 제어 타이머로 관측했으며 운영 API 지연은 측정하지 않았습니다. 유휴 화면에서 다른 기기의 변경은 다음 갱신까지 늦게 보일 수 있습니다."
+        "note": "후속 조회 최적화는 로컬 구현 단계입니다. GET 횟수는 제어 타이머로 관측했으며 운영 API 지연은 측정하지 않았습니다. 유휴 화면에서 다른 기기의 변경은 다음 갱신까지 늦게 보일 수 있습니다.",
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "worker-notifications",
@@ -825,7 +842,8 @@ export const projects = [
           "design",
           "recovery"
         ],
-        "version": "2026.11 후속 최적화 / 로컬 구현, 격리 검증"
+        "version": "2026.11 후속 최적화 / 로컬 구현, 격리 검증",
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "conversation-read-indexes",
@@ -859,7 +877,8 @@ export const projects = [
           "performance",
           "design"
         ],
-        "version": "2026.11 후속 최적화 / 로컬 구현, 격리 검증"
+        "version": "2026.11 후속 최적화 / 로컬 구현, 격리 검증",
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "speech-language-recheck",
@@ -891,7 +910,8 @@ export const projects = [
           "STT",
           "VAD",
           "언어 감지"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "graph-outbox",
@@ -930,7 +950,8 @@ export const projects = [
           "quality",
           "recovery",
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "graph-delete-fence",
@@ -967,7 +988,8 @@ export const projects = [
           "quality",
           "recovery",
           "performance"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "durable-execution",
@@ -1004,7 +1026,8 @@ export const projects = [
           "recovery",
           "quality",
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "runtime-budget",
@@ -1044,7 +1067,8 @@ export const projects = [
         "aliases": [
           "voice-output"
         ],
-        "implementation": "CPU 음성 처리: 음성 용량 사용\nLLM 생성 / CUDA 음성 인식: 추론 용량 공유\n원본 저장과 저장소 I/O: 추론 슬롯 점유 없음\n자원 대기와 재시도: 전체 작업 제한 시간 안에서만 허용"
+        "implementation": "CPU 음성 처리: 음성 용량 사용\nLLM 생성 / CUDA 음성 인식: 추론 용량 공유\n원본 저장과 저장소 I/O: 추론 슬롯 점유 없음\n자원 대기와 재시도: 전체 작업 제한 시간 안에서만 허용",
+        "caseGroup": "design"
       },
       {
         "id": "retrieval-performance",
@@ -1088,7 +1112,8 @@ export const projects = [
           "feedback",
           "overview",
           "scope"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "retrieval-dedup",
@@ -1123,7 +1148,8 @@ export const projects = [
         "problemTypes": [
           "performance",
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "recall-path-aggregation",
@@ -1156,7 +1182,8 @@ export const projects = [
           "performance",
           "design"
         ],
-        "version": "2026.11 후속 최적화 / 로컬 구현, 격리 검증"
+        "version": "2026.11 후속 최적화 / 로컬 구현, 격리 검증",
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "retrieval-comparison",
@@ -1193,7 +1220,8 @@ export const projects = [
           "evaluation",
           "design",
           "performance"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "evaluation",
@@ -1227,7 +1255,8 @@ export const projects = [
           "design",
           "evaluation"
         ],
-        "note": "합성 대화 144개 메시지와 개발용 채점 기준을 사용한 2026년 11월의 텍스트 평가입니다."
+        "note": "합성 대화 144개 메시지와 개발용 채점 기준을 사용한 2026년 11월의 텍스트 평가입니다.",
+        "caseGroup": "design"
       },
       {
         "id": "evaluation-replay",
@@ -1266,7 +1295,8 @@ export const projects = [
         ],
         "aliases": [
           "judge-reliability"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "coaching-context",
@@ -1301,7 +1331,8 @@ export const projects = [
         ],
         "aliases": [
           "coaching-policy"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "prompt-cache",
@@ -1342,7 +1373,8 @@ export const projects = [
           "recovery",
           "quality",
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "exam-authoring",
@@ -1372,7 +1404,8 @@ export const projects = [
         "problemTypes": [
           "design",
           "evaluation"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "exam-scoring",
@@ -1406,7 +1439,8 @@ export const projects = [
         ],
         "aliases": [
           "exam-recovery"
-        ]
+        ],
+        "caseGroup": "design"
       }
     ],
     "evidence": [
@@ -1529,7 +1563,8 @@ export const projects = [
         "problemTypes": [
           "recovery",
           "quality"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "quality",
@@ -1560,7 +1595,8 @@ export const projects = [
         ],
         "aliases": [
           "sources"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "cache",
@@ -1590,7 +1626,8 @@ export const projects = [
         "problemTypes": [
           "performance",
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "jobs",
@@ -1621,7 +1658,8 @@ export const projects = [
         "problemTypes": [
           "recovery",
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "feature-screening",
@@ -1650,7 +1688,8 @@ export const projects = [
         "problemTypes": [
           "quality",
           "evaluation"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "evaluation",
@@ -1677,7 +1716,8 @@ export const projects = [
         ],
         "problemTypes": [
           "evaluation"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "ridge-scaling",
@@ -1704,7 +1744,8 @@ export const projects = [
         ],
         "problemTypes": [
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "uncertainty",
@@ -1732,7 +1773,8 @@ export const projects = [
         ],
         "problemTypes": [
           "evaluation"
-        ]
+        ],
+        "caseGroup": "design"
       }
     ],
     "featured": true,
@@ -1826,7 +1868,8 @@ export const projects = [
           "quality",
           "design"
         ],
-        "note": "인용 번호와 링크의 유효성 검사이며 문장 의미 전체의 사실성을 보장하는 검사는 아닙니다."
+        "note": "인용 번호와 링크의 유효성 검사이며 문장 의미 전체의 사실성을 보장하는 검사는 아닙니다.",
+        "caseGroup": "design"
       },
       {
         "id": "table-content",
@@ -1857,7 +1900,8 @@ export const projects = [
         "problemTypes": [
           "quality"
         ],
-        "note": "1,600자는 본문 기준이며 제목과 작성일은 추가됩니다. 검색 품질 비교로 최적화한 길이라는 의미는 아닙니다."
+        "note": "1,600자는 본문 기준이며 제목과 작성일은 추가됩니다. 검색 품질 비교로 최적화한 길이라는 의미는 아닙니다.",
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "indexing",
@@ -1893,7 +1937,8 @@ export const projects = [
         ],
         "aliases": [
           "collection-schedule"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "index-health",
@@ -1924,7 +1969,8 @@ export const projects = [
         "problemTypes": [
           "quality",
           "operations"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "application-period",
@@ -1953,7 +1999,8 @@ export const projects = [
         ],
         "problemTypes": [
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "followup",
@@ -1982,7 +2029,8 @@ export const projects = [
         ],
         "problemTypes": [
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       }
     ],
     "evidence": [
@@ -2073,7 +2121,8 @@ export const projects = [
           "design"
         ],
         "version": "근거 데이터 모드 / 시장 탐색 미리보기",
-        "note": "비교 ETF는 시장 지수의 대용입니다. 설명용 후보 조건을 적용한 미리보기이며 종목 추천 성능이나 투자 수익률을 입증한 결과는 아닙니다."
+        "note": "비교 ETF는 시장 지수의 대용입니다. 설명용 후보 조건을 적용한 미리보기이며 종목 추천 성능이나 투자 수익률을 입증한 결과는 아닙니다.",
+        "caseGroup": "design"
       },
       {
         "id": "continuous-and-backfill",
@@ -2104,7 +2153,8 @@ export const projects = [
           "recovery",
           "design"
         ],
-        "note": "10초는 목록 확인의 초기 간격입니다. 제공처 반영과 요청 시간이 더해지므로 발행 후 10초 이내 도착을 뜻하지 않습니다."
+        "note": "10초는 목록 확인의 초기 간격입니다. 제공처 반영과 요청 시간이 더해지므로 발행 후 10초 이내 도착을 뜻하지 않습니다.",
+        "caseGroup": "design"
       },
       {
         "id": "observed-price-timeline",
@@ -2136,7 +2186,8 @@ export const projects = [
           "quality",
           "design"
         ],
-        "note": "추적 시작 대비 변화와 최근 5분 변화는 다른 값입니다. 관측 전 가격을 소급 추정하거나 미관측을 0%로 채우지 않습니다."
+        "note": "추적 시작 대비 변화와 최근 5분 변화는 다른 값입니다. 관측 전 가격을 소급 추정하거나 미관측을 0%로 채우지 않습니다.",
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "calendar-conflicts",
@@ -2167,7 +2218,8 @@ export const projects = [
           "데이터 품질",
           "거래일 보정",
           "데이터 계보"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "legal-entity-boundary",
@@ -2198,7 +2250,8 @@ export const projects = [
           "사건 병합",
           "캐시 재검증"
         ],
-        "version": "선택적 모델 분석 모드 / 사건 연결 검증"
+        "version": "선택적 모델 분석 모드 / 사건 연결 검증",
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "request-calendar-reuse",
@@ -2229,7 +2282,8 @@ export const projects = [
           "조회 최적화",
           "프로파일링",
           "요청 범위 재사용"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       }
     ],
     "evidence": [
@@ -2322,7 +2376,8 @@ export const projects = [
         "aliases": [
           "overview",
           "scope"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "test-design",
@@ -2355,7 +2410,8 @@ export const projects = [
         "problemTypes": [
           "evaluation",
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "rubric",
@@ -2388,7 +2444,8 @@ export const projects = [
         "problemTypes": [
           "evaluation",
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "judge-parallelism",
@@ -2418,7 +2475,8 @@ export const projects = [
           "LLM-as-a-Judge",
           "병렬 처리",
           "응답 지연"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "judge-reliability",
@@ -2446,7 +2504,8 @@ export const projects = [
           "LLM-as-a-Judge",
           "평가 하니스",
           "채점 일관성"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "evaluation-admission",
@@ -2479,7 +2538,8 @@ export const projects = [
           "recovery",
           "design"
         ],
-        "version": "공개 체험 운영 고도화"
+        "version": "공개 체험 운영 고도화",
+        "caseGroup": "troubleshooting"
       }
     ],
     "evidence": [
@@ -2571,7 +2631,8 @@ export const projects = [
         "problemTypes": [
           "performance",
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "caption-alignment",
@@ -2600,7 +2661,8 @@ export const projects = [
         "problemTypes": [
           "quality",
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "long-audio",
@@ -2627,7 +2689,8 @@ export const projects = [
         ],
         "problemTypes": [
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "local-search",
@@ -2662,7 +2725,8 @@ export const projects = [
         "aliases": [
           "action-items",
           "previous-context"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "section-rewrite",
@@ -2692,7 +2756,8 @@ export const projects = [
         "problemTypes": [
           "performance",
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "reviewed-knowledge",
@@ -2729,7 +2794,8 @@ export const projects = [
           "SQLite",
           "원문 버전",
           "승인 기반 검색"
-        ]
+        ],
+        "caseGroup": "design"
       }
     ],
     "highlights": [
@@ -2812,7 +2878,8 @@ export const projects = [
         ],
         "problemTypes": [
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "sap-session",
@@ -2843,7 +2910,8 @@ export const projects = [
         "problemTypes": [
           "recovery",
           "design"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "protected-excel",
@@ -2870,7 +2938,8 @@ export const projects = [
         ],
         "problemTypes": [
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "excel",
@@ -2899,7 +2968,8 @@ export const projects = [
         "problemTypes": [
           "performance"
         ],
-        "note": "20초 → 5초 미만은 종료를 뒤로 미룬 중간 실험의 건당 기록입니다. 백그라운드 정리 도입 후 전체 실행 시간이나 최종 메모리 감소율로 환산하지 않았습니다."
+        "note": "20초 → 5초 미만은 종료를 뒤로 미룬 중간 실험의 건당 기록입니다. 백그라운드 정리 도입 후 전체 실행 시간이나 최종 메모리 감소율로 환산하지 않았습니다.",
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "bom-trace",
@@ -2926,7 +2996,8 @@ export const projects = [
         ],
         "problemTypes": [
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "material-matching",
@@ -2958,7 +3029,8 @@ export const projects = [
         ],
         "aliases": [
           "lifecycle"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "review-memory",
@@ -2987,7 +3059,8 @@ export const projects = [
         "problemTypes": [
           "quality",
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "rendering",
@@ -3016,7 +3089,8 @@ export const projects = [
         ],
         "aliases": [
           "settings-save"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       }
     ],
     "highlights": [
@@ -3101,7 +3175,8 @@ export const projects = [
         "problemTypes": [
           "performance",
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "aggregate",
@@ -3132,7 +3207,8 @@ export const projects = [
         "problemTypes": [
           "performance",
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "operations",
@@ -3165,7 +3241,8 @@ export const projects = [
         "problemTypes": [
           "performance",
           "operations"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "grading",
@@ -3201,7 +3278,8 @@ export const projects = [
         "problemTypes": [
           "recovery",
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "autosave",
@@ -3233,7 +3311,8 @@ export const projects = [
         "problemTypes": [
           "recovery",
           "quality"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "analytics-tools",
@@ -3263,7 +3342,8 @@ export const projects = [
         ],
         "problemTypes": [
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "cache-fallback",
@@ -3292,7 +3372,8 @@ export const projects = [
         "problemTypes": [
           "recovery",
           "performance"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       }
     ],
     "highlights": [
@@ -3374,7 +3455,8 @@ export const projects = [
         "problemTypes": [
           "design",
           "evaluation"
-        ]
+        ],
+        "caseGroup": "design"
       }
     ],
     "highlights": [
@@ -3454,7 +3536,8 @@ export const projects = [
         "problemTypes": [
           "quality",
           "evaluation"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       },
       {
         "id": "split",
@@ -3483,7 +3566,8 @@ export const projects = [
         "problemTypes": [
           "quality",
           "evaluation"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "model",
@@ -3510,7 +3594,8 @@ export const projects = [
         "problemTypes": [
           "evaluation",
           "design"
-        ]
+        ],
+        "caseGroup": "design"
       }
     ],
     "highlights": [
@@ -3593,7 +3678,8 @@ export const projects = [
         ],
         "problemTypes": [
           "evaluation"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "tts",
@@ -3621,7 +3707,8 @@ export const projects = [
         ],
         "problemTypes": [
           "performance"
-        ]
+        ],
+        "caseGroup": "troubleshooting"
       }
     ],
     "highlights": [
@@ -3698,7 +3785,8 @@ export const projects = [
           "병렬 검색",
           "BGE Cross-Encoder",
           "재정렬"
-        ]
+        ],
+        "caseGroup": "design"
       },
       {
         "id": "bounded-evidence-validation",
@@ -3737,7 +3825,8 @@ export const projects = [
           "overview",
           "tradeoff",
           "result"
-        ]
+        ],
+        "caseGroup": "design"
       }
     ],
     "repositoryLabel": "GitHub 현재 버전",
@@ -3817,3 +3906,8 @@ export function matchesProject(project, field = 'all', problem = 'all') {
 export function fieldsForProject(project) {
   return engineeringFields.filter(field => matchesProject(project, field.id));
 }
+
+export const caseGroups = [
+  { id: 'design', title: '핵심 설계' },
+  { id: 'troubleshooting', title: '문제 해결' },
+];

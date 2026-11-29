@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { caseGroups } from '../content/projects.mjs';
 
 import { useEffect, useState } from 'react';
 
@@ -24,7 +25,12 @@ export default function ProjectToc({ sections }) {
     return () => observer.disconnect();
   }, [sections]);
 
-  const links = sections.map(section => (
+  const links = caseGroups.map(group => {
+    const grouped = sections.filter(section => section.caseGroup === group.id);
+    if (!grouped.length) return null;
+    return <div className="toc-group" key={group.id}>
+      <p className="toc-group-title">{group.title}</p>
+      <ol>{grouped.map(section => (
     <li key={section.id}>
       <a href={`#${section.id}`} aria-current={current.id === section.id ? 'location' : undefined}
         onClick={event => {
@@ -33,18 +39,20 @@ export default function ProjectToc({ sections }) {
           if (disclosure) disclosure.open = false;
         }}>{section.title}</a>
     </li>
-  ));
+      ))}</ol>
+    </div>;
+  });
 
   return (
     <>
       <aside className="desktop-toc">
-        <p>설계, 문제 해결 사례</p>
-        <nav aria-label="프로젝트 목차"><ol>{links}</ol></nav>
+        <p>프로젝트 목차</p>
+        <nav aria-label="프로젝트 목차">{links}</nav>
         <Link className="toc-back" href="/projects/">모든 프로젝트 보기</Link>
       </aside>
       <details className="mobile-toc">
         <summary>목차 <span>{current.title}</span><b aria-hidden="true">+</b></summary>
-        <nav aria-label="모바일 프로젝트 목차"><ol>{links}</ol></nav>
+        <nav aria-label="모바일 프로젝트 목차">{links}</nav>
       </details>
     </>
   );

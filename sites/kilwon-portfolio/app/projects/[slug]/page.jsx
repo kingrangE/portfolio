@@ -1,9 +1,10 @@
 import InlineEmphasis from '../../../components/inline-emphasis.mjs';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { projects, projectEvidenceNotice, fieldsForProject } from '../../../content/projects.mjs';
+import { projects, projectEvidenceNotice } from '../../../content/projects.mjs';
 import ProjectVisual from '../../../components/project-visual';
 import ProjectCases from '../../../components/project-cases';
+import ProjectStack from '../../../components/project-stack.mjs';
 
 export const dynamicParams = false;
 
@@ -35,12 +36,13 @@ export default async function ProjectPage({ params }) {
               aria-label={`${project.name} 접속하기 (새 탭)`}>{project.name} 접속하기 <span aria-hidden="true">↗</span></a>}
           </div>
           <p className="detail-subtitle">{project.subtitle}</p>
+          <p className="project-context">{project.projectContext} / {project.period}</p>
+          <p className="project-role">담당: {project.role}</p>
           <ul className="project-highlights detail-highlights" aria-label="주요 성과와 설계">
             {project.highlights.map(highlight => <li key={highlight}><InlineEmphasis>{highlight}</InlineEmphasis></li>)}
           </ul>
           <p className="detail-context">{['수상', '개인 프로젝트'].includes(project.group) ? projectEvidenceNotice : '재직 중 수행한 업무와 구현 경험을 정리한 회사 프로젝트입니다.'}</p>
-          <p className="detail-context">{project.organization} / {project.period}<br />{project.role}</p>
-          <div className="tag-row" aria-label="관련 분야">{fieldsForProject(project).map(field => <span key={field.id}>{field.label}</span>)}</div>
+          <ProjectStack stack={project.stack} />
           <div className="detail-links">
             {project.url ? <a className={project.serviceUrl ? 'text-link' : 'button primary'} href={project.url} target="_blank" rel="noopener noreferrer">{project.repositoryLabel || 'GitHub에서 코드 보기'}</a>
               : <span className="private-repo">코드 비공개</span>}

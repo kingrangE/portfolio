@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 import ProjectGallery from '../../components/project-gallery';
 
-export const metadata = { title: '전체 프로젝트', description: 'Data Engineering, DBA, LLM, RAG, Agent, Backend 등 분야별로 살펴보는 전길원의 프로젝트와 설계 기록.' };
+export const metadata = { title: '전체 프로젝트', description: 'LLM, AI Agent, RAG와 데이터 엔지니어링 프로젝트에서 문제를 해결한 방법과 주요 기술을 살펴보는 전길원의 포트폴리오.' };
 
 export default function ProjectsPage() {
   return <section className="project-catalog wrap section" aria-labelledby="catalog-title">

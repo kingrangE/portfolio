@@ -14,7 +14,7 @@ export const sourceFiles = [
 ];
 export const normalize = value => value.replace(/\s+/g, ' ').trim();
 export const revision = source => createHash('sha256').update(source).digest('hex');
-const proseFields = new Set(['name', 'subtitle', 'summary', 'highlights', 'decision', 'organization', 'period', 'role', 'status', 'category', 'title', 'lead', 'situation', 'task', 'result', 'note', 'version', 'actionTitle', 'implementation', 'action', 'flow']);
+const proseFields = new Set(['name', 'subtitle', 'summary', 'highlights', 'decision', 'organization', 'period', 'role', 'projectContext', 'status', 'category', 'title', 'lead', 'situation', 'task', 'result', 'note', 'version', 'actionTitle', 'implementation', 'action', 'flow']);
 
 function projectArray(source) {
   const ast = parse(source, { sourceType: 'module', plugins: ['jsx'] });

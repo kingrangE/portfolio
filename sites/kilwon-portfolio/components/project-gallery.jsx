@@ -4,8 +4,9 @@ import InlineEmphasis from './inline-emphasis.mjs';
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { projects, engineeringFields, problemTypes, fieldsForProject, matchesSection, matchesProject, projectGroups } from '../content/projects.mjs';
+import { projects, engineeringFields, problemTypes, matchesSection, matchesProject, projectGroups } from '../content/projects.mjs';
 import ProjectVisual from './project-visual';
+import ProjectStack from './project-stack.mjs';
 
 export default function ProjectGallery({ featured = false }) {
   const [field, setField] = useState('all');
@@ -45,21 +46,20 @@ export default function ProjectGallery({ featured = false }) {
             <div className="project-open">
               {featured && <ProjectVisual slug={project.slug} />}
               <div className="project-body">
-                <div className="project-meta"><span>{project.organization}</span><span>{project.status}</span></div>
                 <h3>
                   <Link className="project-title-link" href={href} aria-label={`${project.name}${relatedCase ? `: ${relatedCase.title}` : " 프로젝트"} 읽기`}>{project.name}</Link>
                   {project.serviceUrl && <a className="project-service-link" href={project.serviceUrl} target="_blank" rel="noopener noreferrer"
                     aria-label={`${project.name} 접속하기 (새 탭)`}>{project.name} 접속하기 <span aria-hidden="true">↗</span></a>}
-                  <span>{project.subtitle}</span>
                 </h3>
+                <p className="project-subtitle">{project.subtitle}</p>
+                <p className="project-context">{project.projectContext}</p>
+                <p className="project-role">담당: {project.role}</p>
                 <ul className="project-highlights" aria-label="주요 성과와 설계">
                   {project.highlights.map(highlight => <li key={highlight}><InlineEmphasis>{highlight}</InlineEmphasis></li>)}
                 </ul>
               </div>
             </div>
-            <div className="tag-row" aria-label="관련 분야">{fieldsForProject(project).map(item => featured ? <span key={item.id}>{item.label}</span> :
-              <button key={item.id} className="field-link" aria-pressed={field === item.id} aria-label={`${item.label} 프로젝트 모아보기`}
-                onClick={() => setField(field === item.id ? 'all' : item.id)}>{item.label}</button>)}</div>
+            <ProjectStack stack={project.stack} />
             {project.url && <div className="project-repository"><a className="text-link" href={project.url} target="_blank" rel="noopener noreferrer"
               aria-label={`${project.name} ${project.repositoryLabel || 'GitHub 저장소'} 열기`}>{project.repositoryLabel || 'GitHub'}</a></div>}
           </article>

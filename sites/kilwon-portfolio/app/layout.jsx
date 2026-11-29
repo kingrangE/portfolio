@@ -5,7 +5,7 @@ import './globals.css';
 
 export const metadata = {
   title: { default: '전길원 | Data & LLM Engineer', template: '%s | 전길원' },
-  description: '데이터 수집과 적재, 품질 검증, 재처리를 구현한 전길원의 포트폴리오. Airflow와 Spark 기반 처리 경험에 RAG 색인 갱신, 대화 Agent와 LLM 평가 경험을 함께 소개합니다.',
+  description: '대화 Agent, RAG 검색, LLM 학습과 평가를 개발한 전길원의 포트폴리오. 데이터 중심 프로젝트에서는 수집과 적재, 품질 검증, DB 전환과 복구 설계를 소개합니다.',
   icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/favicon.svg` },
 };
 

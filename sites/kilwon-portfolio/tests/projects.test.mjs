@@ -8,7 +8,12 @@ test('project URLs and section links are unique and valid', () => {
     assert.match(project.slug, /^[a-z0-9-]+$/);
     assert.ok(project.categories.length > 0);
     assert.ok(project.categories.every(category => roles.some(role => role.id === category)));
-    for (const field of ['organization', 'period', 'role', 'decision']) assert.ok(project[field]?.trim(), `${project.slug}: missing ${field}`);
+    for (const field of ['organization', 'period', 'role', 'decision', 'projectContext']) assert.ok(project[field]?.trim(), `${project.slug}: missing ${field}`);
+    assert.equal(project.highlights.length, 2, `${project.slug}: keep two distinct achievements`);
+    assert.ok(project.stack.length >= 3 && project.stack.length <= 6, `${project.slug}: keep a short technology row`);
+    assert.equal(new Set(project.stack).size, project.stack.length);
+    assert.ok(project.stack.every(name => typeof name === 'string' && name.trim()));
+    assert.ok(project.stack.some(name => ['Python', 'Java', 'TypeScript', 'JavaScript'].includes(name)), `${project.slug}: include the primary language`);
     assert.equal(new Set(project.tags).size, project.tags.length);
     assert.ok(project.sections.length >= 1);
     assert.equal(new Set(project.sections.map(section => section.id)).size, project.sections.length);

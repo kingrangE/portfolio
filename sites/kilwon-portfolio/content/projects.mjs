@@ -728,7 +728,7 @@ export const projects = [
     "slug": "talky",
     "group": "수상",
     "name": "Talky",
-    "subtitle": "이전 대화를 기억하고 학습자에 맞춘 대화를 이어가는 영어 회화 학습 AI Agent",
+    "subtitle": "사용자 대화를 기억하며 사용자 맞춤형 회화를 이어가는 영어 회화 학습 AI Agent",
     "category": "대화 Agent",
     "categories": [
       "llm",

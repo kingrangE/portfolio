@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import TechnologyIcon from './technology-icon.mjs';
 import { stackForExperience, stackExperience } from '../content/tech-stack.mjs';
 
 export default function TechStack() {
@@ -24,7 +25,7 @@ export default function TechStack() {
         <ul className="tech-stack-items" aria-label={group.title}>{group.items.map(item => <li key={item.name} data-experience={item.experience}
           aria-label={`${item.name}, ${stackExperience[item.experience].label}, ${stackExperience[item.experience].description}`}
           title={`${stackExperience[item.experience].label}: ${stackExperience[item.experience].description}`}>
-          <span className="stack-indicator" aria-hidden="true" />{item.name}
+          <span className="stack-indicator" aria-hidden="true" /><TechnologyIcon name={item.name} />{item.name}
         </li>)}</ul>
       </div>)}
     </div>

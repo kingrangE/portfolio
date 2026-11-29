@@ -31,3 +31,26 @@ These bundled SVG files are loaded locally by the portfolio.
 The upstream license texts are included alongside these assets. Product names and trademarks belong to their respective owners.
 
 Techniques and technologies without a confirmed logo remain text badges; no shared placeholder logo is shown.
+
+## Additional logos for the technology stack section
+
+| Technology | Upstream source | License |
+| --- | --- | --- |
+| NumPy | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/numpy/numpy-original.svg) | Devicon MIT |
+| Hadoop | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/hadoop/hadoop-original.svg) | Devicon MIT |
+| MariaDB | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/mariadb/mariadb-original.svg) | Devicon MIT |
+| MongoDB | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg) | Devicon MIT |
+| TensorFlow | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/tensorflow/tensorflow-original.svg) | Devicon MIT |
+| Docker | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg) | Devicon MIT |
+| GitHub Actions | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/githubactions/githubactions-original.svg) | Devicon MIT |
+| Prometheus | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/prometheus/prometheus-original.svg) | Devicon MIT |
+| Grafana | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/grafana/grafana-original.svg) | Devicon MIT |
+| Notion | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/notion/notion-original.svg) | Devicon MIT |
+| Confluence | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/confluence/confluence-original.svg) | Devicon MIT |
+| Jira | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/jira/jira-original.svg) | Devicon MIT |
+| Slack | [SVG](https://raw.githubusercontent.com/devicons/devicon/master/icons/slack/slack-original.svg) | Devicon MIT |
+| LangChain | [SVG](https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/langchain.svg) | Simple Icons CC0 |
+| LangSmith | [SVG](https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/langsmith.svg) | Lobe Icons MIT |
+| Iceberg | [SVG](https://raw.githubusercontent.com/apache/iceberg/main/site/docs/assets/images/Iceberg-logo.svg) | Apache Iceberg Apache-2.0 |
+
+Apache Airflow reuses the Airflow mark. The Lobe Icons MIT license and Apache Iceberg license and notice are bundled alongside the logos.

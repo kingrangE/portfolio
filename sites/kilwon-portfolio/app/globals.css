@@ -777,3 +777,5 @@ html:has(.ai-work-dialog[open]) { overflow: hidden; }
 .detail-hero .project-context { margin-bottom: 7px; }
 .detail-hero .project-role { margin-bottom: 21px; }
 .detail-hero .project-stack { margin-top: 18px; }
+
+.tech-stack-items .technology-icon { display: block; width: 18px; height: 18px; flex-shrink: 0; object-fit: contain; }

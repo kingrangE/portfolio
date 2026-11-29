@@ -4,6 +4,8 @@ import { createElement } from 'react';
 import { existsSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ProjectStack from '../components/project-stack.mjs';
+import TechnologyIcon from '../components/technology-icon.mjs';
+import { techStack } from '../content/tech-stack.mjs';
 
 test('technology badges retain readable names, decorative icons and keyboard scrolling', () => {
   const html = renderToStaticMarkup(createElement(ProjectStack, {
@@ -31,4 +33,15 @@ test('all technology logo references point to bundled assets', async () => {
   for (const [, file] of html.matchAll(/\/images\/technologies\/([^"\s]+)/g)) {
     assert.ok(existsSync(new URL(`../public/images/technologies/${file}`, import.meta.url)), `Missing logo: ${file}`);
   }
+});
+
+test('every technology in the main stack has a bundled brand logo', () => {
+  for (const { name } of techStack.flatMap(group => group.items)) {
+    const html = renderToStaticMarkup(createElement(TechnologyIcon, { name }));
+    const file = html.match(/\/images\/technologies\/([^"\s]+)/)?.[1];
+    assert.ok(file, `Missing logo mapping: ${name}`);
+    assert.ok(existsSync(new URL(`../public/images/technologies/${file}`, import.meta.url)), `Missing logo asset: ${name}`);
+  }
+  const airflow = renderToStaticMarkup(createElement(TechnologyIcon, { name: 'Apache Airflow' }));
+  assert.ok(airflow.includes('/apacheairflow.svg'));
 });

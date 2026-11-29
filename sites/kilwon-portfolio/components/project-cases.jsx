@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import ProjectToc from './project-toc';
 import InlineEmphasis from './inline-emphasis.mjs';
-import { engineeringFields, problemTypes, matchesSection, caseGroups, caseGroups } from '../content/projects.mjs';
+import { engineeringFields, problemTypes, matchesSection, caseGroups } from '../content/projects.mjs';
 
 export default function ProjectCases({ name, sections, nextProject }) {
   const [selected, setSelected] = useState('all');

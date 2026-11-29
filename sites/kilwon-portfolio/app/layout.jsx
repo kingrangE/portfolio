@@ -1,5 +1,6 @@
 import SiteHeader from '../components/site-header';
 import SiteFooter from '../components/site-footer';
+import FloatingNavigation from '../components/floating-navigation';
 import Script from 'next/script';
 import './globals.css';
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }) {
       <body>
         <a className="skip-link" href="#main">본문으로 이동</a>
         <SiteHeader />
+        <FloatingNavigation />
         <main id="main">{children}</main>
         <SiteFooter />
         {process.env.NODE_ENV === 'production' && <>

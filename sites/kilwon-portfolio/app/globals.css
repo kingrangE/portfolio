@@ -779,3 +779,20 @@ html:has(.ai-work-dialog[open]) { overflow: hidden; }
 .detail-hero .project-stack { margin-top: 18px; }
 
 .tech-stack-items .technology-icon { display: block; width: 18px; height: 18px; flex-shrink: 0; object-fit: contain; }
+
+body { padding-right: 148px; }
+.floating-nav { position: fixed; top: 50%; right: 18px; z-index: 8; width: 112px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: 0 8px 28px #17243b0d; transform: translateY(-50%); }
+.floating-nav ul { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.floating-nav a { display: flex; align-items: center; min-height: 44px; padding: 8px 10px; border-radius: 6px; color: var(--muted); font-size: 12px; line-height: 1.5; white-space: nowrap; }
+.floating-nav a:hover { background: var(--paper); color: var(--blue); }
+.floating-nav a[aria-current] { background: var(--mist); color: var(--blue); font-weight: 700; }
+@media (max-width: 1100px), (max-height: 480px) {
+  body { padding-right: 0; padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+  .floating-nav { top: auto; right: auto; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); left: 50%; width: min(560px, calc(100% - 24px)); padding: 6px; transform: translateX(-50%); }
+  .floating-nav ul { flex-direction: row; gap: 2px; }
+  .floating-nav li { flex: 1; min-width: 0; }
+  .floating-nav a { justify-content: center; padding: 8px 3px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

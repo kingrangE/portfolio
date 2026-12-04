@@ -282,7 +282,7 @@ export const projects = [
       "GitHub Actions"
     ],
     "url": "https://github.com/kingrangE/DCBA",
-    "serviceUrl": "https://54.117.6.194",
+    "serviceUrl": "https://dcba.duskink.com",
     "flow": [
       "CS 문제 생성 요청",
       "Redis Streams에 작업 보관",
@@ -587,7 +587,7 @@ export const projects = [
       "검색 평가"
     ],
     "url": "https://github.com/kingrangE/Talky",
-    "serviceUrl": "https://54-180-127-236.sslip.io/",
+    "serviceUrl": "https://talky.duskink.com",
     "flow": [
       "음성 입력 / STT",
       "기억 검색",
